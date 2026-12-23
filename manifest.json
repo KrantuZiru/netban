@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "NetBan",
+  "version": "1.0.0",
+  "description": "Ban badly behaving and paywalled websites: hide them in search results and stop links to them.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["storage", "declarativeNetRequest", "alarms", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "NetBan",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/domains.js", "lib/store.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["blocked.html", "blocked.js", "ui/theme.css", "icons/icon48.png"], "matches": ["<all_urls>"] }
+  ]
+}

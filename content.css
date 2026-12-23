@@ -1,0 +1,102 @@
+/* NetBan in-page styles. Prefixed and !important so host pages can't override them. */
+a.netban-banned,
+a.netban-banned * {
+  text-decoration: line-through !important;
+  text-decoration-color: #e01b1b !important;
+  text-decoration-thickness: 2px !important;
+  color: #c41a1a !important;
+  cursor: not-allowed !important;
+}
+a.netban-banned img { opacity: 0.45 !important; filter: grayscale(1) !important; }
+
+/* Collapsed search result */
+.netban-hidden:not(.netban-shown) > :not(.netban-bar) { display: none !important; }
+.netban-hidden.netban-shown { opacity: 0.7; }
+
+.netban-ui { font-family: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif !important; }
+
+.netban-bar {
+  display: block !important;
+  margin: 4px 0 10px !important;
+  padding: 3px 8px !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  color: #b9b9b9 !important;
+  background: #3f3f3f !important;
+  border: 1px solid #242424 !important;
+  border-left: 3px solid #ff9a1a !important;
+  max-width: 600px;
+}
+.netban-bar b { color: #f2f2f2 !important; font-weight: bold !important; }
+.netban-bar .netban-dim { color: #b9b9b9 !important; }
+.netban-bar a.netban-bar-link { color: #ff9a1a !important; text-decoration: underline !important; cursor: pointer !important; }
+
+/* BAN pill next to each result */
+button.netban-pill {
+  all: initial;
+  display: inline-block !important;
+  margin: 2px 0 2px 6px !important;
+  padding: 1px 7px !important;
+  font: bold 10px/14px "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif !important;
+  letter-spacing: 0.5px !important;
+  color: #1a0d00 !important;
+  background: linear-gradient(#ffb547, #ff9a1a 55%, #e0780a) !important;
+  border: 1px solid !important;
+  border-color: #ffd08a #8a3d00 #8a3d00 #ffd08a !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  opacity: 0.55;
+  position: relative;
+  z-index: 2;
+}
+button.netban-pill:hover { opacity: 1; }
+button.netban-pill:active { border-color: #8a3d00 #ffd08a #ffd08a #8a3d00 !important; }
+button.netban-pill[hidden] { display: none !important; }
+*:hover > button.netban-pill { opacity: 0.9; }
+
+.netban-menu {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  background: #3f3f3f !important;
+  border: 1px solid !important;
+  border-color: #7a7a7a #242424 #242424 #7a7a7a !important;
+  padding: 4px !important;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.35) !important;
+  font-size: 12px !important;
+  color: #f2f2f2 !important;
+  min-width: 150px;
+}
+.netban-menu-title { padding: 2px 4px 5px !important; color: #b9b9b9 !important; }
+button.netban-menu-btn {
+  all: initial;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 2px 0 !important;
+  padding: 3px 8px !important;
+  font: 12px "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif !important;
+  color: #f2f2f2 !important;
+  background: #4d4d4d !important;
+  border: 1px solid !important;
+  border-color: #7a7a7a #242424 #242424 #7a7a7a !important;
+  cursor: pointer !important;
+}
+button.netban-menu-btn:hover { background: #5e5e5e !important; color: #ff9a1a !important; }
+
+#netban-toast {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 24px !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  color: #f2f2f2 !important;
+  background: #3f3f3f !important;
+  border: 1px solid #242424 !important;
+  border-top: 3px solid #e01b1b !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.4) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#netban-toast.netban-show { opacity: 1 !important; }

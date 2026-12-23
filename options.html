@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>NetBan Settings</title>
+<link rel="stylesheet" href="ui/theme.css">
+<style>
+  main { max-width: 820px; margin: 0 auto; padding: 4px 16px 10px; }
+  .bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  #filter { flex: 1; min-width: 160px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; background: var(--field);
+    border: 1px solid; border-color: var(--shadow) var(--light) var(--light) var(--shadow); }
+  th, td { text-align: left; padding: 3px 8px; }
+  th { color: var(--dim); font-weight: normal; border-bottom: 1px solid var(--shadow); background: #2e2e2e; }
+  tr:hover td { background: #303030; }
+  td.dom { word-break: break-all; }
+  td.act { text-align: right; white-space: nowrap; }
+  td button { padding: 1px 8px; }
+  td select { padding: 1px 4px; }
+  .scroll { max-height: 360px; overflow: auto; }
+  #empty { padding: 14px; text-align: center; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+  #paste { height: 92px; font-family: Consolas, monospace; }
+  .sub { padding: 5px 0; border-bottom: 1px solid #333; }
+  .sub:last-child { border-bottom: 0; }
+  .sub .u { word-break: break-all; }
+  .err { color: #ff8a8a; }
+  #msg { min-height: 16px; color: var(--accent); }
+</style></head>
+<body>
+  <div class="strip"><span class="name">NetBan</span><span class="hint" id="hint">Settings</span></div>
+  <main>
+    <div class="section-label">Banned sites</div>
+    <div class="group">
+      <div class="bar">
+        <input type="search" id="filter" placeholder="Search banned sites…">
+        <select id="show">
+          <option value="all">All</option><option value="you">Mine</option><option value="subs">From lists</option>
+          <option value="paywall">Paywall</option><option value="bad">Bad behaviour</option>
+        </select>
+      </div>
+      <div class="scroll">
+        <table><thead><tr><th>Site</th><th>Reason</th><th>From</th><th>Added</th><th></th></tr></thead>
+        <tbody id="rows"></tbody></table>
+        <div id="empty" class="dim" hidden>Nothing banned yet. Use the BAN button on search results or the toolbar icon.</div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="section-label">Add sites</div>
+        <div class="group">
+          <textarea id="paste" placeholder="One per line — domains or links.&#10;example.com&#10;https://www.paywalled-news.com/article  # paywall"></textarea>
+          <div class="bar" style="margin-top:6px">
+            <span class="dim">Reason</span>
+            <select id="pasteReason"><option value="bad">Bad behaviour</option><option value="paywall">Paywall</option></select>
+            <span style="flex:1"></span>
+            <button class="primary" id="add">Ban these</button>
+          </div>
+        </div>
+        <div class="section-label">Backup</div>
+        <div class="group bar">
+          <button id="export">Export list…</button>
+          <button id="import">Import list…</button>
+          <input type="file" id="file" accept=".txt,text/plain" hidden>
+          <span class="dim">Plain text, shareable</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Subscribed lists</div>
+        <div class="group">
+          <div class="bar">
+            <input type="url" id="subUrl" placeholder="https://…/netban-list.txt" style="flex:1">
+            <button id="subAdd">Subscribe</button>
+          </div>
+          <div id="subs" style="margin-top:6px"></div>
+          <div class="bar" style="margin-top:6px">
+            <span class="dim" style="flex:1">Checked once a day. Same format as Export.</span>
+            <button id="subRefresh">Refresh now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="msg"></div>
+  </main>
+  <div class="footer">
+    <span>Bans cover the site and all its subdomains. Ctrl+click a banned link to open it once.</span>
+    <label class="check"><input type="checkbox" id="newFont"> Newer font</label>
+  </div>
+<script src="lib/domains.js"></script>
+<script src="lib/store.js"></script>
+<script src="ui/common.js"></script>
+<script src="options.js"></script>
+</body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>NetBan</title>
+<link rel="stylesheet" href="ui/theme.css">
+<style>
+  body { width: 300px; }
+  .strip .name { font-size: 15px; }
+  main { padding: 6px 12px 4px; }
+  #site { font-size: 15px; font-weight: bold; word-break: break-all; }
+  #status { margin-top: 2px; }
+  #status.banned { color: #ff8a8a; }
+  .row { display: flex; gap: 6px; margin-top: 8px; }
+  .row button { flex: 1; padding: 7px 4px; }
+  #count { margin-top: 8px; }
+  .footer { padding: 6px 12px 8px; }
+</style></head>
+<body>
+  <div class="strip"><span class="name">NetBan</span><span class="hint" id="total"></span></div>
+  <main>
+    <div class="section-label">This site</div>
+    <div class="group">
+      <div id="site">—</div>
+      <div id="status" class="dim"></div>
+      <div class="row" id="banRow">
+        <button class="primary" data-reason="paywall">BAN — paywall</button>
+        <button class="primary" data-reason="bad">BAN — bad behaviour</button>
+      </div>
+      <div class="row" id="unbanRow" hidden><button id="unban">Unban</button></div>
+    </div>
+    <div id="count" class="dim"></div>
+  </main>
+  <div class="footer"><span>Ctrl+click a banned link to open it once.</span><a href="#" id="settings">Settings</a></div>
+<script src="lib/domains.js"></script>
+<script src="lib/store.js"></script>
+<script src="ui/common.js"></script>
+<script src="popup.js"></script>
+</body></html>

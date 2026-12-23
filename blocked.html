@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Banned — NetBan</title>
+<link rel="stylesheet" href="ui/theme.css">
+<style>
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { width: 520px; max-width: 100%; }
+  .card .group { padding: 22px 24px; }
+  h1 { margin: 0 0 6px; font-size: 26px; color: #fff; }
+  h1 s { text-decoration-color: var(--red); text-decoration-thickness: 3px; color: #ff8a8a; word-break: break-all; }
+  #url { word-break: break-all; margin: 8px 0 16px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row button { padding: 7px 16px; }
+</style></head>
+<body>
+  <div class="strip"><span class="name">NetBan</span><span class="hint">This site is banned</span></div>
+  <main><div class="card">
+    <div class="section-label">Blocked</div>
+    <div class="group">
+      <h1><s id="domain">site</s></h1>
+      <div id="why" class="dim"></div>
+      <div id="url" class="dim"></div>
+      <div class="row">
+        <button id="back" class="primary">Go back</button>
+        <button id="anyway">Go anyway (this tab)</button>
+        <button id="unban" class="danger">Unban</button>
+      </div>
+    </div>
+  </div></main>
+  <div class="footer"><span>You banned this site with NetBan, or it's on a list you subscribed to.</span><a href="options.html" target="_blank">Settings</a></div>
+<script src="lib/domains.js"></script>
+<script src="lib/store.js"></script>
+<script src="ui/common.js"></script>
+<script src="blocked.js"></script>
+</body></html>

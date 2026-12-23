@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>NetBan tests</title>
+<style>body{font:14px monospace;background:#262626;color:#f2f2f2}.ok{color:#7c7}.bad{color:#f66}</style>
+</head><body><h3>NetBan domain helper tests</h3><pre id="out"></pre>
+<script src="../lib/domains.js"></script>
+<script>
+const N = globalThis.NetBan, out = document.getElementById("out");
+let pass = 0, fail = 0;
+function eq(name, got, want) {
+  const ok = JSON.stringify(got) === JSON.stringify(want);
+  ok ? pass++ : fail++;
+  out.innerHTML += `<span class="${ok ? "ok" : "bad"}">${ok ? "PASS" : "FAIL"}</span> ${name}` +
+    (ok ? "" : `  got ${JSON.stringify(got)} want ${JSON.stringify(want)}`) + "\n";
+}
+const S = (...a) => new Set(a);
+eq("matchBan subdomain", N.matchBan("uk.pinterest.com", S("pinterest.com")), "pinterest.com");
+eq("matchBan exact", N.matchBan("pinterest.com", S("pinterest.com")), "pinterest.com");
+eq("matchBan lookalike", N.matchBan("notx.com", S("x.com")), null);
+eq("matchBan parent not covered by child ban", N.matchBan("github.io", S("foo.github.io")), null);
+eq("matchBan www", N.matchBan("www.x.com", S("x.com")), "x.com");
+eq("baseDomain plain", N.baseDomain("www.news.example.com"), "example.com");
+eq("baseDomain co.uk", N.baseDomain("news.bbc.co.uk"), "bbc.co.uk");
+eq("baseDomain github.io", N.baseDomain("foo.github.io"), "foo.github.io");
+eq("baseDomain deep github.io", N.baseDomain("a.foo.github.io"), "foo.github.io");
+eq("baseDomain substack", N.baseDomain("someone.substack.com"), "someone.substack.com");
+eq("hostOf", N.hostOf("https://WWW.Example.com/x?y"), "example.com");
+eq("hostOf non-http", N.hostOf("javascript:void(0)"), null);
+eq("hostOf mailto", N.hostOf("mailto:a@b.com"), null);
+eq("targetOf google", N.targetOf("https://www.google.com/url?q=https://a.com/x&sa=U"), "https://a.com/x");
+eq("targetOf google url=", N.targetOf("https://www.google.co.uk/url?url=https://b.com/"), "https://b.com/");
+eq("targetOf ddg", N.targetOf("https://duckduckgo.com/l/?uddg=https%3A%2F%2Fc.com%2F"), "https://c.com/");
+eq("targetOf bing", N.targetOf("https://www.bing.com/ck/a?!&&p=x&u=a1aHR0cHM6Ly9kLmNvbS9wYWdl&ntb=1"), "https://d.com/page");
+eq("targetOf yahoo", N.targetOf("https://r.search.yahoo.com/_ylt=AwrF;_ylu=Y29s/RV=2/RE=1700000000/RO=10/RU=https%3a%2f%2fwww.allrecipes.com%2frecipe%2f17981%2f/RK=2/RS=abc-"), "https://www.allrecipes.com/recipe/17981/");
+eq("targetOf passthrough", N.targetOf("https://e.com/"), "https://e.com/");
+eq("normalizeDomain url", N.normalizeDomain("https://www.Foo.com/bar"), "foo.com");
+eq("normalizeDomain bare", N.normalizeDomain("foo.com"), "foo.com");
+eq("normalizeDomain junk", N.normalizeDomain("not a domain"), null);
+eq("normalizeDomain no dot", N.normalizeDomain("localhost"), null);
+const entries = [{ domain: "b.com", reason: "paywall" }, { domain: "a.com", reason: "bad" }];
+eq("round trip", N.parseList(N.formatList(entries)), [entries[1], entries[0]]);
+eq("parse tolerant", N.parseList("# comment\n\n0.0.0.0 x.com\nhttps://y.com/ # paywall\ny.com\nz.com # weird"),
+  [{ domain: "x.com", reason: "bad" }, { domain: "y.com", reason: "paywall" }, { domain: "z.com", reason: "bad" }]);
+out.innerHTML += `\n${pass} passed, ${fail} failed`;
+document.title = fail ? "FAIL" : "PASS";
+</script></body></html>

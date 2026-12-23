@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>NetBan link test</title>
+<link rel="stylesheet" href="../content.css">
+<style>body{font:15px Arial;background:#fff;color:#222;padding:20px;max-width:700px} li{margin:6px 0}</style>
+</head><body>
+<h2>Links (pinterest.com and paywall-news.com are banned in this test)</h2>
+<ul>
+  <li><a id="l1" href="https://www.pinterest.com/pin/123">Pinterest pin</a> (should be struck)</li>
+  <li><a id="l2" href="https://uk.pinterest.com/">UK Pinterest</a> (subdomain, should be struck)</li>
+  <li><a id="l3" href="https://www.google.com/url?q=https://paywall-news.com/story">Google redirect to paywall-news</a> (should be struck)</li>
+  <li><a id="l4" href="https://notpinterest.com/">notpinterest.com</a> (should NOT be struck)</li>
+  <li><a id="l5" href="https://example.org/">example.org</a> (should NOT be struck)</li>
+  <li><a id="l6" href="https://www.pinterest.com/"><img alt="" width="40" height="20" style="background:#c33"> image link</a></li>
+</ul>
+<div id="later"></div>
+<script src="../lib/domains.js"></script>
+<script src="../lib/store.js"></script>
+<script>
+  // Seed bans, then load the content script; add a link later to test the observer.
+  (async () => {
+    localStorage.removeItem("netban-shim");
+    await NetBanStore.ban("pinterest.com", "bad");
+    await NetBanStore.ban("paywall-news.com", "paywall");
+    const s = document.createElement("script"); s.src = "../content.js"; document.body.appendChild(s);
+    setTimeout(() => { document.getElementById("later").innerHTML = '<a id="l7" href="https://pinterest.com/late">Late-added pinterest link</a>'; }, 800);
+  })();
+</script>
+</body></html>
