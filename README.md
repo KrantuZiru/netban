@@ -1,6 +1,6 @@
 # NetBan
 
-Ban badly behaving and paywalled websites. Banned sites are:
+Ban badly behaving and paywalled websites yourself, one click at a time. Nothing is banned automatically: you click **BAN** next to a search result, or in the toolbar popup on the site itself, and pick a reason (paywall or bad behaviour). From then on, banned sites are:
 
 - **collapsed in search results** to a one-line "Banned: x · show · unban" bar on Google, Bing, Yahoo, Yandex, DuckDuckGo, Baidu, Brave Search, Ecosia, Startpage and Kagi
 - **struck through in red on every page**, and clicking those links does nothing (Ctrl+click opens one anyway, in a new tab)
